@@ -10,7 +10,7 @@ ROOT="$(pwd -P)"
 
 BUNDLE_ID="chasegiunta.skills"
 FEED_URL="https://github.com/chasegiunta/skills-desk/releases/latest/download/appcast.xml"
-SPARKLE_PUBLIC_KEY="O+M7eE8/TF1icFOYuQoRzQO3Mgd2aZ2m4N2dkq2lw60="
+SPARKLE_PUBLIC_KEY="q9S+Qr2hfOCZRBzQkbiot5Ffcr04ej8k1IDbpy7MYZk="
 
 PROFILE="${PROFILE:-release}"
 if [[ -z "${BINARY:-}" ]]; then

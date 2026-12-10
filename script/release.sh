@@ -10,14 +10,14 @@
 #     NOTARY_KEY, NOTARY_KEY_ID, NOTARY_ISSUER
 #                     an App Store Connect API key (.p8 path, key ID, issuer ID)
 #   SPARKLE_KEY_FILE  exported Sparkle private key; otherwise the login
-#                     keychain's "chasegiunta.Skills" key is used
+#                     keychain's "chasegiunta.skills" key is used
 #   UNIVERSAL=1       build for Apple silicon and Intel (needs both rustup targets)
 #   SKIP_NOTARIZE=1   for a dry run: sign and package without notarizing
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd -P)"
 REPO="chasegiunta/skills-desk"
-SPARKLE_ACCOUNT="chasegiunta.Skills"
+SPARKLE_ACCOUNT="chasegiunta.skills"
 
 if [[ -z "${DEVELOPER_DIR:-}" && -d /Applications/Xcode.app ]]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer

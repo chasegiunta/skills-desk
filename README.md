@@ -101,13 +101,13 @@ The workflow needs these repository secrets:
 | `NOTARY_KEY_P8` | App Store Connect API key (.p8 contents) for notarization |
 | `NOTARY_KEY_ID` | That key's ID |
 | `NOTARY_ISSUER_ID` | Its issuer ID |
-| `SPARKLE_PRIVATE_KEY` | The Sparkle update key: `generate_keys --account chasegiunta.Skills -x <file>` |
+| `SPARKLE_PRIVATE_KEY` | The Sparkle update key: `generate_keys --account chasegiunta.skills -x <file>` |
 | `TAP_TOKEN` | A token that can push to chasegiunta/homebrew-tap |
 
 `script/release.sh` runs the same steps on a Mac (see its header for the
 environment variables); `SKIP_NOTARIZE=1` makes a local dry run. To release
 or sign feeds from another Mac, import the update key there with
-`vendor/Sparkle/bin/generate_keys --account chasegiunta.Skills -f <file>`.
+`vendor/Sparkle/bin/generate_keys --account chasegiunta.skills -f <file>`.
 
 ## App icon
 
