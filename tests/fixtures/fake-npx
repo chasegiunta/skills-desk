@@ -1,0 +1,95 @@
+#!/bin/bash
+# Stand-in for `npx` in tests. Records each call and keeps a tiny global
+# skill list in $FAKE_STATE (one name per line), mimicking `skills` output.
+# The repo acme/skills offers alpha, beta, gamma and delta; beta has an
+# update until `skills update beta` runs.
+OFFERED="alpha beta gamma delta"
+installed() { grep -qx "$1" "$FAKE_STATE"; }
+
+if [ "$2" = "-p" ]; then
+  # npx -y -p skills -c 'node -e …' calls the skills package API.
+  echo "api $SKILLS_DESK_ARGS" >> "$FAKE_LOG"
+  case "$SKILLS_DESK_ARGS" in
+    *'"op":"agents"'*)
+      printf '\n__SKILLS_DESK_JSON__{"supported":[%s,%s,%s,%s],"detected":["claude-code","cursor"]}\n' \
+        '{"id":"claude-code","name":"Claude Code","globalSkillsDir":"/x/.claude/skills","universal":false}' \
+        '{"id":"cursor","name":"Cursor","globalSkillsDir":"/x/.cursor/skills","universal":true}' \
+        '{"id":"codex","name":"Codex","globalSkillsDir":"/x/.agents/skills","universal":true}' \
+        '{"id":"eve","name":"Eve","globalSkillsDir":null,"universal":false}'
+      ;;
+    *'"op":"resolve"'*)
+      printf '\n__SKILLS_DESK_JSON__{"skills":['
+      first=1
+      for n in $OFFERED; do
+        [ $first = 1 ] || printf ','; first=0
+        printf '{"name":"%s","description":"The %s skill."}' "$n" "$n"
+      done
+      printf ']}\n'
+      ;;
+  esac
+  exit 0
+fi
+
+echo "$*" >> "$FAKE_LOG"
+[ "$1" = "-y" ] && shift
+[ "$1" = "skills" ] && shift
+cmd=$1; shift
+case "$cmd" in
+  ls)
+    printf '['
+    first=1
+    while read -r name; do
+      [ -z "$name" ] && continue
+      [ $first = 1 ] || printf ','
+      first=0
+      mkdir -p "$FAKE_SKILLS/$name"
+      printf -- '---\nname: %s\ndescription: The %s skill.\n---\n\n# %s\n' "$name" "$name" "$name" > "$FAKE_SKILLS/$name/SKILL.md"
+      printf '{"name":"%s","path":"%s/%s","scope":"global","agents":["Claude Code"],"source":"acme/skills","sourceUrl":null,"sourceType":"github","renamedFrom":null,"status":"tracked"}' \
+        "$name" "$FAKE_SKILLS" "$name"
+    done < "$FAKE_STATE"
+    printf ']\n'
+    ;;
+  add)
+    name=${1##*@}
+    echo "$name" >> "$FAKE_STATE"
+    echo "Installed $name"
+    ;;
+  remove)
+    grep -vx "$1" "$FAKE_STATE" > "$FAKE_STATE.tmp"; mv "$FAKE_STATE.tmp" "$FAKE_STATE"
+    echo "Removed $1"
+    ;;
+  update)
+    if [ "$1" = "--discover" ]; then
+      for n in $OFFERED; do installed "$n" || echo "$n" >> "$FAKE_STATE"; done
+    else
+      for n in "$@"; do case "$n" in -*) ;; *) echo "$n" >> "$FAKE_UPDATED" ;; esac; done
+    fi
+    echo "✓ Updated"
+    ;;
+  check)
+    echo "Checking for skill updates…"
+    echo "Checking skills from source: acme/skills"
+    new=()
+    for n in $OFFERED; do installed "$n" || new+=("$n"); done
+    if [ ${#new[@]} -gt 0 ]; then
+      list=$(IFS=,; echo "${new[*]}" | sed 's/,/, /g')
+      echo "  ${#new[@]} new skills available from acme/skills: $list"
+      echo "    Tip: To install new skills, run npx skills update -g --discover"
+    fi
+    if installed beta && ! grep -qx beta "$FAKE_UPDATED" 2>/dev/null; then
+      echo "↑ beta has an update"
+      echo "1 skill(s) can be updated; run npx skills update to install"
+      exit 1
+    fi
+    echo "✓ All global skills are up to date"
+    ;;
+  use)
+    printf 'You are being given a Skill to execute.\n\n<SKILL.md>\n---\nname: %s\ndescription: Tips for React.\n---\n\n# React tips\n\nUse hooks.\n</SKILL.md>\n' "${1##*@}"
+    echo "⚠ flagged: medium risk" >&2
+    ;;
+  find)
+    printf '\nInstall with npx skills add <owner/repo@skill>\n\n'
+    printf 'acme/skills@react-tips 1.2K installs\n\xe2\x94\x94 https://skills.sh/acme/skills/react-tips\n\n'
+    ;;
+  *) echo "unknown command $cmd" >&2; exit 1 ;;
+esac

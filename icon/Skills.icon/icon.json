@@ -1,0 +1,98 @@
+{
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "fill": {
+    "linear-gradient": [
+      "extended-gray:0.13000,1.00000",
+      "extended-gray:0.01000,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0.0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "groups": [
+    {
+      "name": "Slash",
+      "layers": [
+        {
+          "name": "Slash",
+          "image-name": "Slash.svg",
+          "glass": true,
+          "fill": {
+            "linear-gradient": [
+              "extended-gray:1.00000,1.00000",
+              "extended-gray:0.72000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.6,
+                "y": 0.0
+              },
+              "stop": {
+                "x": 0.4,
+                "y": 1.0
+              }
+            }
+          }
+        }
+      ],
+      "lighting": "combined",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Face",
+      "layers": [
+        {
+          "name": "Face",
+          "image-name": "Key Face.svg",
+          "glass": true,
+          "fill": {
+            "linear-gradient": [
+              "extended-gray:0.20000,1.00000",
+              "extended-gray:0.09000,1.00000"
+            ],
+            "orientation": {
+              "start": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "stop": {
+                "x": 0.5,
+                "y": 1.0
+              }
+            }
+          }
+        }
+      ],
+      "lighting": "combined",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.6
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.05
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
