@@ -98,9 +98,9 @@ The workflow needs these repository secrets:
 | --- | --- |
 | `MACOS_CERT_P12` | Developer ID Application certificate and key, exported as .p12, base64 |
 | `MACOS_CERT_PASSWORD` | The .p12's password |
-| `NOTARY_KEY_P8` | App Store Connect API key (.p8 contents) for notarization |
-| `NOTARY_KEY_ID` | That key's ID |
-| `NOTARY_ISSUER_ID` | Its issuer ID |
+| `NOTARY_APPLE_ID` | Apple ID used to notarize… |
+| `NOTARY_PASSWORD` | …and an [app-specific password](https://account.apple.com) for it |
+| `NOTARY_KEY_P8`, `NOTARY_KEY_ID`, `NOTARY_ISSUER_ID` | Or, instead of the two above: an App Store Connect API key (.p8 contents, key ID, issuer ID) |
 | `SPARKLE_PRIVATE_KEY` | The Sparkle update key: `generate_keys --account chasegiunta.skills -x <file>` |
 | `TAP_TOKEN` | A token that can push to chasegiunta/homebrew-tap |
 

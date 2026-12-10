@@ -9,6 +9,9 @@
 #     NOTARY_PROFILE  a profile saved with `xcrun notarytool store-credentials`
 #     NOTARY_KEY, NOTARY_KEY_ID, NOTARY_ISSUER
 #                     an App Store Connect API key (.p8 path, key ID, issuer ID)
+#     NOTARY_APPLE_ID, NOTARY_PASSWORD
+#                     an Apple ID and an app-specific password for it; the team
+#                     ID comes from the signing certificate
 #   SPARKLE_KEY_FILE  exported Sparkle private key; otherwise the login
 #                     keychain's "chasegiunta.skills" key is used
 #   UNIVERSAL=1       build for Apple silicon and Intel (needs both rustup targets)
@@ -74,8 +77,12 @@ else
     AUTH=(--keychain-profile "$NOTARY_PROFILE")
   elif [[ -n "${NOTARY_KEY:-}" ]]; then
     AUTH=(--key "$NOTARY_KEY" --key-id "${NOTARY_KEY_ID:?}" --issuer "${NOTARY_ISSUER:?}")
+  elif [[ -n "${NOTARY_APPLE_ID:-}" ]]; then
+    TEAM_ID=$(printf '%s' "$SIGN_IDENTITY" | sed -n 's/.*(\([A-Z0-9]*\))$/\1/p')
+    AUTH=(--apple-id "$NOTARY_APPLE_ID" --password "${NOTARY_PASSWORD:?}" --team-id "${TEAM_ID:?}")
   else
-    echo "Set NOTARY_PROFILE, or NOTARY_KEY with NOTARY_KEY_ID and NOTARY_ISSUER." >&2
+    echo "Set NOTARY_PROFILE; or NOTARY_KEY, NOTARY_KEY_ID and NOTARY_ISSUER;" >&2
+    echo "or NOTARY_APPLE_ID and NOTARY_PASSWORD." >&2
     exit 1
   fi
   xcrun notarytool submit "$DMG" "${AUTH[@]}" --wait
