@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Point the Homebrew cask in chasegiunta/homebrew-tap at the release in dist/.
+# Point Casks/skills.rb in chasegiunta/homebrew-tap (shared with PopStack's
+# cask) at the release in dist/.
 # Needs GH_TOKEN with write access to the tap (CI: the TAP_TOKEN secret).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,12 +24,12 @@ cask "skills" do
   homepage "https://github.com/chasegiunta/skills-desk"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://github.com/chasegiunta/skills-desk/releases/latest/download/appcast.xml"
+    strategy :sparkle, &:short_version
   end
 
   auto_updates true
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Skills.app"
 

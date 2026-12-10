@@ -55,7 +55,9 @@ system), set in the sidebar footer.
 ## Install
 
 ```bash
-brew install --cask chasegiunta/tap/skills
+brew tap chasegiunta/tap
+brew trust chasegiunta/tap
+brew install --cask skills
 ```
 
 Or download the DMG from [Releases](https://github.com/chasegiunta/skills-desk/releases).
