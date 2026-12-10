@@ -9,7 +9,7 @@
   built with <a href="https://github.com/longbridge/gpui-kit">GPUI Kit</a>.
 </p>
 
-![Installed skills grouped by repo: the repo list, its skills, and the repo's details](docs/browse.webp)
+![Installed skills grouped by repo: the repo list, its skills, and the selected skill's details and instructions](docs/browse.webp)
 
 The app is a front end for `npx skills`, not a second implementation of it.
 Every list, install, removal, update and search runs the same CLI you run in a
@@ -159,3 +159,7 @@ The code has no macOS-only dependencies. On Linux it reads `PATH` from your
 login shell as on macOS; on Windows it looks up `npx.cmd` on the app's own
 `PATH`. Not built or tested on either yet, and there is no packaging script
 for them.
+
+## License
+
+[MIT](LICENSE)
