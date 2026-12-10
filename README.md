@@ -1,7 +1,15 @@
-# Skills
+<p align="center">
+  <img src="docs/icon.webp" width="128" height="128" alt="Skills app icon: a black keycap with a white slash">
+</p>
 
-A desktop app for managing agent skills from [skills.sh](https://skills.sh),
-built with [GPUI Kit](https://github.com/longbridge/gpui-kit).
+<h1 align="center">Skills</h1>
+
+<p align="center">
+  A Mac app for managing agent skills from <a href="https://skills.sh">skills.sh</a>,
+  built with <a href="https://github.com/longbridge/gpui-kit">GPUI Kit</a>.
+</p>
+
+![Installed skills grouped by repo: the repo list, its skills, and the repo's details](docs/browse.webp)
 
 The app is a front end for `npx skills`, not a second implementation of it.
 Every list, install, removal, update and search runs the same CLI you run in a
@@ -31,6 +39,8 @@ one, or install them all.
 Add Skill installs to the agents `npx skills add -y` would pick, unless you
 choose agents yourself; then it passes them as `--agent`.
 
+![The Add Skill dialog: package, destination, and the agents to install to](docs/add-skill.webp)
+
 Global commands run from your home folder; project commands run in the
 project folder. Lists reload when the window regains focus, so changes made in
 a terminal appear on their own. The status bar shows the last command, and
@@ -40,6 +50,8 @@ The app reads each skill's `SKILL.md` to show its description and
 instructions. Search results open in the app too: `skills use` prints the
 skill's `SKILL.md` without installing it or counting an install, and any
 skills.sh audit warning it prints is shown with it.
+
+![Searching skills.sh, with the selected skill's SKILL.md read in the app](docs/search.webp)
 
 The app stores only its own preferences, in
 `~/Library/Application Support/Skills Desk/config.json`: the project folders
